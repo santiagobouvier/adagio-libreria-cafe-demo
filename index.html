@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adagio Librería Café</title>
+<meta name="claude:search" content="Página de inicio demo para una librería café de especialidad y centro cultural en Montevideo. Recorre en tres movimientos el café, la librería y los encuentros, con carta por pestañas, agenda de presentaciones de libros, horario con estado abierto o cerrado y cómo llegar. Estilo editorial con fotos reales, azul cobalto y tipografía de alto contraste.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Josefin+Sans:wght@300;400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sereno, culto, cálido; frases cortas, como una carta escrita a mano.
+   IDEA: una partitura en tres movimientos (café, librería, encuentros) tocada en tempo adagio.
+   PICTURE: fotos reales del local en marcos de página; un pentagrama con cabezal que recorre los tres temas.
+   COLOUR and TYPE: blanco papel, tinta, azul cobalto del cartel del piano; Bodoni Moda + Poppins (como su carta).
+   LAYOUT: portada editorial a dos columnas, banda azul fija con los movimientos, secciones a página completa. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#FBFAF6,#0D1124);--paper:light-dark(#F2EEE5,#151A33);--ink:light-dark(#17181D,#EEE9DE);
+ --muted:light-dark(#5E5C57,#A9A6B8);--line:light-dark(#DAD4C7,#2A3050);
+ --blue:light-dark(#2E56C7,#7D9BFF);--band:light-dark(#2449B4,#182A72);--on:#F7F4EC}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;font-weight:300;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+figure,.ph,.agimg{position:relative}figure>img,.ph>img,.agimg>img{position:absolute;inset:0}
+a{color:inherit}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,5vw,52px)}
+h3{font-size:24px}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+.kicker{font-family:"Bodoni Moda",serif;font-style:italic;font-size:20px;color:var(--blue);margin-bottom:14px;display:block}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--blue);transition:transform .3s,background .3s}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{transform:translateY(-2px)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.lock{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.lock svg{width:34px;height:28px}
+.lock b{font:400 15px "Josefin Sans",sans-serif;letter-spacing:.42em;display:block;line-height:1}
+.lock small{font:500 9px "Bodoni Moda",serif;letter-spacing:.18em;display:block;margin-top:4px;color:var(--muted)}
+.links{display:flex;gap:22px;font-size:14px}
+.links a{text-decoration:none;color:var(--muted)}.links a:hover{color:var(--ink)}
+@media(max-width:860px){.links{display:none}.nav .btn{padding:0 16px}}
+
+/* hero */
+.hero{padding:clamp(28px,5vw,64px) 0 0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.where{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+.status i{width:8px;height:8px;border-radius:50%;background:#9A968C}
+.status.open i{background:#2FA36B;box-shadow:0 0 0 4px #2FA36B33}
+.name{font-size:clamp(84px,13vw,176px);font-style:italic;font-weight:400;letter-spacing:-.02em;line-height:.9;margin:18px 0 0;padding-bottom:.2em;display:flex}
+.name span{display:inline-block;animation:rise 1.1s cubic-bezier(.2,.7,.1,1) both}
+.lead{font-family:"Bodoni Moda",serif;font-size:clamp(22px,2.4vw,30px);line-height:1.25;max-width:22ch;margin-bottom:28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.collage{position:relative;aspect-ratio:1/1.02}
+.collage figure{position:absolute;margin:0;overflow:hidden;border-radius:3px;box-shadow:0 30px 60px -30px #0007;animation:unveil 1.4s cubic-bezier(.7,0,.2,1) both}
+.collage .a{inset:0 18% 12% 0}
+.collage .b{width:38%;aspect-ratio:3/4;right:0;top:8%;animation-delay:.25s}
+.collage .c{width:44%;aspect-ratio:4/3;right:6%;bottom:0;animation-delay:.45s}
+.collage .a img{animation:drift 18s ease-in-out infinite alternate}
+.collage figcaption{position:absolute;left:12px;bottom:10px;color:#fff;font-size:12px;text-shadow:0 1px 8px #000a}
+@keyframes rise{from{transform:translateY(60%);opacity:0}}
+@keyframes unveil{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes drift{to{transform:scale(1.08) translate(-1.5%,-1%)}}
+
+/* staff / recorrido */
+.staff{position:relative;margin-top:clamp(36px,6vw,72px);height:96px}
+.staff .lines{position:absolute;inset:18px 0 18px;background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 15px)}
+.staff .lines::after{content:"";position:absolute;inset:0;background:var(--bg);transform-origin:right;animation:draw 1.8s .6s cubic-bezier(.6,0,.2,1) both}
+@keyframes draw{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.notes{position:relative;display:grid;grid-template-columns:repeat(3,1fr);height:100%}
+.note{display:flex;align-items:center;gap:14px;text-decoration:none;padding-left:4%}
+.note .dot{width:22px;height:16px;border-radius:50%;background:var(--blue);transform:rotate(-20deg);flex:none;position:relative}
+.note .dot::after{content:"";position:absolute;right:0;bottom:8px;width:2px;height:46px;background:var(--blue)}
+.note:nth-child(2){transform:translateY(-14px)}.note:nth-child(3){transform:translateY(8px)}
+.note span{background:var(--bg);padding:2px 8px;white-space:nowrap;font-family:"Bodoni Moda",serif;font-size:clamp(17px,2vw,22px)}
+.note em{font-style:normal;color:var(--muted);font-size:13px;font-family:Poppins}
+
+/* movements */
+.movs{position:relative;height:330vh;background:var(--band);color:var(--on);margin-top:clamp(40px,6vw,80px)}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);padding:72px max(5vw,18px) 40px;max-width:1340px;margin:0 auto}
+.mtext{position:relative;min-height:360px}
+.mv{position:absolute;inset:0;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.mv.on{opacity:1;transform:none}
+.mv .num{font-family:"Bodoni Moda",serif;font-style:italic;font-size:22px;opacity:.75}
+.mv h2{font-size:clamp(40px,6vw,76px);margin:10px 0 18px}
+.mv p{font-size:17px;opacity:.9}
+.mv a{color:var(--on);font-weight:500}
+.mimg{position:relative;height:min(70svh,640px)}
+.mimg figure{position:absolute;inset:0;margin:0;overflow:hidden;border-radius:3px;clip-path:inset(0 0 0 100%);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.mimg figure.on{clip-path:inset(0)}
+.mimg figure img{transform:scale(1.12);transition:transform 2.4s cubic-bezier(.2,.7,.1,1)}
+.mimg figure.on img{transform:scale(1)}
+.pbar{position:absolute;left:max(5vw,18px);right:max(5vw,18px);bottom:26px;height:40px}
+.pbar .ls{position:absolute;inset:0;background:repeating-linear-gradient(#ffffff40 0 1px,transparent 1px 10px)}
+.pbar .head{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff;left:0}
+.pbar .lbl{position:absolute;top:-24px;font-size:12px;opacity:.7;transform:translateX(-50%)}
+@media(max-width:760px){.stick{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:center;padding-top:76px;padding-bottom:84px}.mimg{height:38svh;order:-1}.mtext{min-height:290px}.mv h2{font-size:40px}.mv p{font-size:15px}}
+
+/* café */
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 22px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:400 14px Poppins,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.menu{list-style:none;margin:0;padding:0}
+.menu li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.menu b{font-family:"Bodoni Moda",serif;font-weight:500;font-size:20px;display:flex;gap:10px;align-items:baseline}
+.menu b::after{content:"";flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px)}
+.menu .pr{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.menu small{grid-column:1/-1;color:var(--muted);font-size:14px}
+.tag{font:500 11px Poppins;color:var(--blue);border:1px solid currentColor;border-radius:99px;padding:1px 8px}
+.fine{font-size:13px;color:var(--muted);margin-top:16px}
+.plates{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:sticky;top:90px}
+.plates figure{margin:0;overflow:hidden;border-radius:3px;aspect-ratio:3/4;position:relative}
+.plates figure:first-child{grid-column:1/-1;aspect-ratio:16/11}
+.plates img{transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}.plates figure:hover img{transform:scale(1.05)}
+.plates figcaption,.shelf figcaption{position:absolute;left:12px;bottom:10px;color:#fff;font-size:13px;text-shadow:0 1px 8px #000b}
+@media(max-width:860px){.split{grid-template-columns:1fr}.plates{position:static}}
+
+/* librería */
+.lib{background:var(--paper)}
+.libhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:36px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;background:var(--bg)}
+.shelf{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.shelf figure{flex:0 0 clamp(240px,30vw,380px);aspect-ratio:3/4;margin:0;scroll-snap-align:start;position:relative;overflow:hidden;border-radius:3px}
+.arrows{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px;border-top:1px solid var(--line);padding-top:28px}
+.perks p{font-size:15px;color:var(--muted)}.perks h3{font-size:22px;margin-bottom:8px}
+@media(max-width:760px){.libhead,.perks{grid-template-columns:1fr}}
+
+/* agenda */
+.ag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
+.ev{display:grid;grid-template-columns:110px minmax(0,1fr);gap:22px;padding:24px 0;border-top:1px solid var(--line)}
+.ev:last-child{border-bottom:1px solid var(--line)}
+.day{font-family:"Bodoni Moda",serif;line-height:1}
+.day b{display:block;font-size:64px;font-weight:500}
+.day span{font-size:15px;color:var(--muted)}
+.ev h3{font-size:26px;margin:2px 0 6px;font-style:italic}
+.ev .who{font-weight:500;margin-bottom:6px}
+.ev p{font-size:15px;color:var(--muted);margin-bottom:8px}
+.ev .meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
+.soon{color:var(--blue);font-weight:500}
+.past{margin-top:40px}
+.past h3{font-size:20px;margin-bottom:14px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pgrid figure{margin:0}.pgrid .ph{aspect-ratio:4/5;overflow:hidden;border-radius:3px}
+.pgrid figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
+.agimg{aspect-ratio:4/5;overflow:hidden;border-radius:3px;margin-bottom:20px}
+@media(max-width:860px){.ag{grid-template-columns:1fr}.agimg{aspect-ratio:16/10}}
+@media(max-width:520px){.ev{grid-template-columns:76px minmax(0,1fr);gap:14px}.day b{font-size:46px}.pgrid{grid-template-columns:1fr 1fr}.pgrid figure:last-child{display:none}}
+
+/* visit */
+.visit{background:var(--band);color:var(--on)}
+.visit .kicker{color:#C9D5FF}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.hours{width:100%;border-collapse:collapse;margin:22px 0;font-size:16px}
+.hours td{padding:10px 0;border-bottom:1px solid #ffffff2e}
+.hours td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hours tr.today td{font-weight:600}
+.hours tr.today td:first-child::after{content:" · hoy";font-weight:300;opacity:.75}
+.addr{font-family:"Bodoni Moda",serif;font-size:clamp(26px,3vw,36px);line-height:1.2;margin:8px 0 18px}
+.visit .btn{background:#fff;color:#1d2f80;border-color:#fff}.visit .btn.ghost{background:transparent;color:#fff;border-color:#ffffff66}
+.vpics{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.vpics figure{margin:0;overflow:hidden;border-radius:3px;aspect-ratio:3/4}
+.vpics figure:last-child{margin-top:48px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.facts span{border:1px solid #ffffff40;border-radius:999px;padding:5px 12px;font-size:13px}
+@media(max-width:860px){.vgrid{grid-template-columns:1fr}}
+footer{padding:36px 0;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.1,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.hero .top{grid-template-columns:1fr}.collage{max-width:560px}}
+@media(max-width:600px){.name{font-size:96px}.staff{height:auto}.staff .lines{display:none}.notes{grid-template-columns:1fr;gap:6px}.note,.note:nth-child(n){transform:none;padding:6px 0}.note .dot::after{height:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="piano" viewBox="0 0 100 80"><path fill="currentColor" d="M8 0H46C58 0 62 9 64 18 66 28 72 33 82 36 93 39 98 46 98 56V80H2V6C2 3 4 0 8 0Z"/><g fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"><path d="M10 50V68a3.6 3.6 0 0 0 7.2 0V50M22 50V68a3.6 3.6 0 0 0 7.2 0V50M34 50V68a3.6 3.6 0 0 0 7.2 0V50M46 50V68a3.6 3.6 0 0 0 7.2 0V50M58 50V68a3.6 3.6 0 0 0 7.2 0V50M70 50V68a3.6 3.6 0 0 0 7.2 0V50M82 50V68a3.6 3.6 0 0 0 7.2 0V50"/></g></symbol>
+</defs></svg>
+
+<header class="nav"><div class="wrap">
+ <a class="lock" href="#inicio" aria-label="Adagio, libros y café"><svg style="color:var(--blue)"><use href="#piano"/></svg><span><b>ADAGIO</b><small>LIBROS Y CAFÉ</small></span></a>
+ <nav class="links" aria-label="Secciones"><a href="#cafe">Carta</a><a href="#libreria">Librería</a><a href="#agenda">Agenda</a><a href="#visita">Visitanos</a></nav>
+ <a class="btn" href="#agenda">Ver agenda</a>
+</div></header>
+
+<main id="inicio">
+<section class="hero">
+ <div class="wrap top">
+  <div>
+   <div class="where"><span class="status" id="status"><i></i><span>Horario</span></span><span>Gral. Gregorio Suárez 2741 · Punta Carretas</span></div>
+   <h1 class="name" aria-label="Adagio"><span>A</span><span style="animation-delay:.06s">d</span><span style="animation-delay:.12s">a</span><span style="animation-delay:.18s">g</span><span style="animation-delay:.24s">i</span><span style="animation-delay:.3s">o</span></h1>
+   <p class="lead">Librería, café de especialidad y centro cultural. Un lugar para leer sin apuro y encontrarse alrededor de un libro.</p>
+   <div class="cta"><a class="btn" href="#cafe">Ver la carta</a><a class="btn ghost" href="https://www.google.com/maps/place/Adagio+Librer%C3%ADa+caf%C3%A9/@-34.9182684,-56.1595107,17z/data=!3m1!4b1!4m6!3m5!1s0x959f81ee611a8329:0xbd440b75333925e2!8m2!3d-34.9182684!4d-56.1595107!16s%2Fg%2F11l5y6sgpd">Cómo llegar</a></div>
+   <p class="fine">4,8 en Google · 270 reseñas</p>
+  </div>
+  <div class="collage" aria-label="Fotos de Adagio">
+   <figure class="a"><img src="img/cartas-piano.jpg" alt="Salón con piano, estanterías y cartas colgadas del techo"><figcaption>El salón del piano</figcaption></figure>
+   <figure class="b"><img src="img/latte-mano.jpg" alt="Capuchino con arte latte servido en mano"></figure>
+   <figure class="c"><img src="img/terraza-noche.jpg" alt="Lectura en la terraza de noche con guirnaldas de luces"></figure>
+  </div>
+ </div>
+ <div class="wrap"><div class="staff" aria-label="Recorrido">
+  <div class="lines"></div>
+  <div class="notes">
+   <a class="note" href="#cafe"><i class="dot"></i><span>Café <em>· I</em></span></a>
+   <a class="note" href="#libreria"><i class="dot"></i><span>Librería <em>· II</em></span></a>
+   <a class="note" href="#agenda"><i class="dot"></i><span>Encuentros <em>· III</em></span></a>
+  </div>
+ </div></div>
+</section>
+
+<section class="movs" id="movs" aria-label="Tres movimientos">
+ <div class="stick">
+  <div class="mtext">
+   <div class="mv on"><span class="num">Primer movimiento</span><h2>El café, a su tiempo</h2><p>Espresso, filtrados en V60, Chemex o AeroPress, tés de la casa y tortas caseras. La tres leches es la que más piden.</p><a href="#cafe">Ver la carta →</a></div>
+   <div class="mv"><span class="num">Segundo movimiento</span><h2>Libros de piso a techo</h2><p>Estanterías para recorrer con la taza en la mano, novedades elegidas una por una y rincones para quedarse leyendo.</p><a href="#libreria">Entrar a la librería →</a></div>
+   <div class="mv"><span class="num">Tercer movimiento</span><h2>Encuentros entre páginas</h2><p>Presentaciones de libros con sus autores, música en vivo y noches en la terraza. Las actividades son con reserva.</p><a href="#agenda">Ver la agenda →</a></div>
+  </div>
+  <div class="mimg">
+   <figure class="on"><img src="img/v60.jpg" alt="Café filtrado en V60"></figure>
+   <figure><img src="img/estanterias.jpg" alt="Estanterías llenas de libros"></figure>
+   <figure><img src="img/terraza-encuentro.jpg" alt="Encuentro en la terraza bajo guirnaldas de luces"></figure>
+  </div>
+  <div class="pbar" aria-hidden="true"><div class="ls"></div><span class="lbl" style="left:16.6%">I</span><span class="lbl" style="left:50%">II</span><span class="lbl" style="left:83.3%">III</span><div class="head" id="head"></div></div>
+ </div>
+</section>
+
+<section class="band" id="cafe">
+ <div class="wrap split">
+  <div class="rv">
+   <span class="kicker">I · Café</span>
+   <h2>Qué hay para tomar y comer</h2>
+   <div class="tabs" role="tablist" id="tabs"></div>
+   <ul class="menu" id="menu" role="tabpanel"></ul>
+   <p class="fine">Selección de la carta publicada por Adagio. Precios en pesos uruguayos; pueden cambiar.</p>
+  </div>
+  <div class="plates rv">
+   <figure><img src="img/mesa-merienda.jpg" alt="Mesa con capuchinos, galletas, tostada de palta y torta" loading="lazy"><figcaption>Merienda</figcaption></figure>
+   <figure><img src="img/tostada-piano.jpg" alt="Avocado toast servido sobre el teclado del piano" loading="lazy"><figcaption>Avocado toast</figcaption></figure>
+   <figure><img src="img/te-flor.jpg" alt="Té en hebras en taza de vidrio" loading="lazy"><figcaption>Tés de la casa</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band lib" id="libreria">
+ <div class="wrap">
+  <div class="libhead rv">
+   <div><span class="kicker">II · Librería</span><h2>Una librería para quedarse</h2></div>
+   <div><p>Adagio es primero una librería: estanterías de piso a techo, mesas para leer y una selección que se renueva. En noviembre sumaron novedades elegidas en la distribuidora Escaramuza.</p>
+   <div class="chips"><span>Narrativa</span><span>Literatura juvenil y fantasía</span><span>Novedades</span><span>Recomendaciones de la casa</span></div></div>
+  </div>
+  <div class="shelf" id="shelf" tabindex="0" aria-label="Fotos de la librería">
+   <figure><img src="img/libreria-salon.jpg" alt="Salón de la librería con estanterías y mesas" loading="lazy"><figcaption>El salón</figcaption></figure>
+   <figure><img src="img/librero.jpg" alt="Librero acomodando libros en la estantería" loading="lazy"><figcaption>Siempre acomodando</figcaption></figure>
+   <figure><img src="img/lectoras.jpg" alt="Dos lectoras eligiendo libros" loading="lazy"><figcaption>Para recorrer</figcaption></figure>
+   <figure><img src="img/cartas-juvenil.jpg" alt="Sección de literatura juvenil y fantasía" loading="lazy"><figcaption>Juvenil y fantasía</figcaption></figure>
+   <figure><img src="img/nino-libros.jpg" alt="Niño mirando libros en la estantería" loading="lazy"><figcaption>Lectores de todas las edades</figcaption></figure>
+   <figure><img src="img/vidriera-libros.jpg" alt="Libros exhibidos en la vidriera" loading="lazy"><figcaption>Vidriera</figcaption></figure>
+   <figure><img src="img/lector.jpg" alt="Lector hojeando un libro entre estanterías" loading="lazy"><figcaption>Sin apuro</figcaption></figure>
+  </div>
+  <div class="arrows"><button type="button" id="prev" aria-label="Anterior">←</button><button type="button" id="next" aria-label="Siguiente">→</button></div>
+  <div class="perks rv">
+   <div><h3>Leer con un café</h3><p>Mesas junto a los libros y Wi-Fi gratis: también es un buen lugar para trabajar con la computadora.</p></div>
+   <div><h3>La terraza</h3><p>Un patio verde con toldos y guirnaldas de luces, para leer de día y para los encuentros de la tarde.</p></div>
+   <div><h3>Beneficios</h3><p>Las visitas a Adagio suman beneficios con Big Fidelity.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="agenda">
+ <div class="wrap ag">
+  <div class="rv">
+   <span class="kicker">III · Encuentros</span>
+   <h2>Próximas presentaciones</h2>
+   <p style="margin-top:18px">Diciembre, entre libros y encuentros: autores que cuentan el proceso de su obra y un espacio de intercambio entre lectores.</p>
+   <div class="agimg"><img src="img/terraza-tarde.jpg" alt="Público escuchando una presentación en la terraza" loading="lazy"></div>
+  </div>
+  <div class="rv">
+   <div id="events"></div>
+   <div class="past">
+    <h3>Lo que ya pasó en Adagio</h3>
+    <div class="pgrid">
+     <figure><div class="ph"><img src="img/cartas-instalacion.jpg" alt="Cartas colgadas sobre el piano" loading="lazy"></div><figcaption>Noche de las Librerías, noviembre: lectura de cartas de «Cartas Pendientes».</figcaption></figure>
+     <figure><div class="ph"><img src="img/terraza-encuentro.jpg" alt="Música y charla en la terraza" loading="lazy"></div><figcaption>Música en vivo y charlas en la terraza.</figcaption></figure>
+     <figure><div class="ph"><img src="img/cita-paz.jpg" alt="Libro abierto bajo una cita de Octavio Paz" loading="lazy"></div><figcaption>Presentaciones de diciembre con Alejandro De Barbieri, Pilar Mínguez y Claudia Grassi.</figcaption></figure>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band visit" id="visita">
+ <div class="wrap vgrid">
+  <div class="rv">
+   <span class="kicker">Visitanos</span>
+   <h2>Cómo llegar</h2>
+   <p class="addr">Gral. Gregorio Suárez 2741<br>Punta Carretas, Montevideo</p>
+   <div class="cta"><a class="btn" href="https://www.google.com/maps/place/Adagio+Librer%C3%ADa+caf%C3%A9/@-34.9182684,-56.1595107,17z/data=!3m1!4b1!4m6!3m5!1s0x959f81ee611a8329:0xbd440b75333925e2!8m2!3d-34.9182684!4d-56.1595107!16s%2Fg%2F11l5y6sgpd">Abrir en Google Maps</a><a class="btn ghost" href="https://www.instagram.com/adagio_libreriacafe/">Instagram</a></div>
+   <table class="hours" id="hours" aria-label="Horario"></table>
+   <p>Teléfono y reservas: <a href="tel:+59897693780">097 693 780</a></p>
+   <div class="facts"><span>Terraza</span><span>Wi-Fi gratis</span><span>Para llevar</span><span>Delivery</span><span>Opciones sin gluten</span><span>Estacionamiento en la calle</span></div>
+  </div>
+  <div class="vpics rv">
+   <figure><img src="img/fachada-dia.jpg" alt="Fachada blanca y azul con mesas en la vereda" loading="lazy"></figure>
+   <figure><img src="img/entrada-noche.jpg" alt="Entrada iluminada de noche" loading="lazy"></figure>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Adagio · Librería, café de especialidad y centro cultural</span><span>Demo de presentación por Digital Builders · Fotos y datos de los perfiles oficiales de Adagio en Google Maps e Instagram</span></div></footer>
+
+<script>
+{
+const TZ='America/Montevideo';
+const nowUY=()=>new Date(new Date().toLocaleString('en-US',{timeZone:TZ}));
+
+// horario: 0=domingo
+const H=[[10,0,20,30],null,[14,0,20,0],[14,0,20,0],[14,0,20,0],[10,0,20,30],[10,0,20,30]];
+const DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const f=(h,m)=>h+(m?':'+String(m).padStart(2,'0'):'');
+const n=nowUY(),d=n.getDay(),mins=n.getHours()*60+n.getMinutes();
+document.getElementById('hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'today':''}"><td>${DN[i]}</td><td>${H[i]?f(H[i][0],H[i][1])+' a '+f(H[i][2],H[i][3])+' h':'Cerrado'}</td></tr>`).join('');
+const st=document.getElementById('status'),t=H[d];
+if(t&&mins>=t[0]*60+t[1]&&mins<t[2]*60+t[3]){st.classList.add('open');st.lastChild.textContent='Abierto hasta las '+f(t[2],t[3])}
+else{let k=d,txt='';for(let j=0;j<8;j++){const h=H[k];if(h&&(j>0||mins<h[0]*60+h[1])){txt=(j===0?'hoy':j===1?'mañana':DN[k].toLowerCase())+' a las '+f(h[0],h[1]);break}k=(k+1)%7}st.lastChild.textContent='Cerrado · abre '+txt}
+
+// carta
+const M={
+'Café':[['Espresso doble','',140],['Cortado','',160],['Capuchino','',180],['Flat white','',200],['Latte','',210],['V60, Chemex, AeroPress o prensa','Métodos de filtrado',240],['Cold brew','',200],['Espresso tonic','',180],['Orange coffee','',220]],
+'Tés de la casa':[['Adagio Frenesí','Oolong azul con frutas, especias y pétalos de rosa',180],['Adagio Sereno','Rooibos, papaya, frutilla, mango y rosas',180],['Adagio Sentir','Té negro, naranja, vainilla y almendras',180],['Dreams','Té verde, naranja, vainilla y cardamomo',170],['Chai latte','Especiado, con la leche que prefieras',200]],
+'Dulces':[['Torta tres leches','',260,'La más pedida'],['Carrot cake','',320],['Torta de chocolate','',320],['Torta vasca','',270],['Brownie','Con dulce de leche o helado',250],['Rol de canela','',200],['Carrot cake sin gluten','Sin gluten y sin azúcar',340]],
+'Salados':[['Avocado toast','Pan de campo, queso crema, huevos revueltos y palta',320],['Salmón ovo toast','Salmón ahumado, eneldo, palta y huevo',420],['Huevo poché','Pan de campo, palta y mix de semillas',300],['Arepa clásica','Queso crema, panceta, palta y huevo',360,'Sin gluten'],['Arepa de bondiola braseada','Horneada 6 horas, muzza y cebolla encurtida',300,'Sin gluten'],['Tequeños','Cocina venezolana, con salsa de la casa',240]],
+'Para compartir':[['Merienda para 2','Bebida fría, dos cafés o tés, torta, tostón o sándwich, scones o pão de queijo y galletas',1200],['Menú del día','Incluye bebida y postre',630],['Café + medialuna de jamón y queso','',280],['Café + scon con mermelada y queso','',250]]};
+const tabs=document.getElementById('tabs'),menu=document.getElementById('menu');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const show=k=>{[...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+ menu.innerHTML=M[k].map(([a,b,p,tg])=>`<li><b>${esc(a)}${tg?` <span class="tag">${esc(tg)}</span>`:''}</b><span class="pr">$ ${p.toLocaleString('es-UY')}</span>${b?`<small>${esc(b)}</small>`:''}</li>`).join('')};
+tabs.innerHTML=Object.keys(M).map(k=>`<button type="button" role="tab" data-k="${k}">${k}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
+show('Café');
+
+// agenda: solo eventos que todavía no terminaron
+const E=[
+ ['2026-12-11T18:30:00-03:00','Vínculos en tensión','Laura Di Carlo y Cecilia Marrero','Un libro sobre lo que impacta el trabajo cotidiano y no siempre se nombra: tensiones, desgaste, poder y emociones en las organizaciones.','17 h'],
+ ['2026-12-17T18:30:00-03:00','El juramento de las estrellas','Camila Tierno','Novela de fantasía: seis jóvenes elegidos por los dioses del Olimpo y un juramento que nunca debió romperse.','18 h'],
+ ['2026-12-18T17:30:00-03:00','El plumaje de los pájaros','Héctor de Souza','Relatos donde la vida y la memoria se entrelazan. Un conversatorio sobre el proceso creativo y la escritura.','17 h']];
+const now=Date.now(),up=E.filter(e=>new Date(e[0]).getTime()+2*3600e3>now);
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const today=nowUY();today.setHours(0,0,0,0);
+document.getElementById('events').innerHTML=up.length?up.map(([iso,ti,who,de,rec])=>{
+ const dt=new Date(new Date(iso).toLocaleString('en-US',{timeZone:TZ})),dd=new Date(dt);dd.setHours(0,0,0,0);
+ const diff=Math.round((dd-today)/864e5),rel=diff===0?'Hoy':diff===1?'Mañana':'';
+ return `<article class="ev"><div class="day"><b>${dt.getDate()}</b><span>${MES[dt.getMonth()]} · ${DN[dt.getDay()].toLowerCase()}</span></div><div><div class="meta">${rel?`<span class="soon">${rel}</span>`:''}<span>${f(dt.getHours(),dt.getMinutes())} h · recepción ${rec}</span></div><h3>${esc(ti)}</h3><div class="who">${esc(who)}</div><p>${esc(de)}</p><div class="meta"><span>Con reserva: <a href="tel:+59897693780">097 693 780</a></span></div></div></article>`}).join('')
+ :`<article class="ev"><div class="day"><b>—</b></div><div><h3>La próxima agenda, muy pronto</h3><p>Las nuevas presentaciones se anuncian en el Instagram de Adagio.</p><a class="btn ghost" href="https://www.instagram.com/adagio_libreriacafe/">Ver Instagram</a></div></article>`;
+
+// movimientos
+const mv=document.getElementById('movs'),txt=mv.querySelectorAll('.mv'),fig=mv.querySelectorAll('.mimg figure'),head=document.getElementById('head');
+let cur=0;
+const onScroll=()=>{const r=mv.getBoundingClientRect(),span=r.height-innerHeight,p=Math.min(1,Math.max(0,-r.top/span));
+ head.style.left=(p*100)+'%';const i=Math.min(2,Math.floor(p*3));
+ if(i!==cur){cur=i;txt.forEach((t,k)=>t.classList.toggle('on',k===i));fig.forEach((g,k)=>g.classList.toggle('on',k<=i))}};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// librería
+const shelf=document.getElementById('shelf'),step=()=>shelf.firstElementChild.getBoundingClientRect().width+16;
+document.getElementById('prev').onclick=()=>shelf.scrollBy({left:-step(),behavior:'smooth'});
+document.getElementById('next').onclick=()=>shelf.scrollBy({left:step(),behavior:'smooth'});
+shelf.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();shelf.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();shelf.scrollBy({left:-step(),behavior:'smooth'})}});
+
+// aparición
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
