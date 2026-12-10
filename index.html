@@ -4,142 +4,220 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adagio Librería Café</title>
-<meta name="claude:search" content="Página de inicio demo para una librería café de especialidad y centro cultural en Montevideo. Recorre en tres movimientos el café, la librería y los encuentros, con carta por pestañas, agenda de presentaciones de libros, horario con estado abierto o cerrado y cómo llegar. Estilo editorial con fotos reales, azul cobalto y tipografía de alto contraste.">
+<meta name="claude:search" content="Página de inicio demo para una librería café de especialidad y centro cultural en Montevideo. Recorre en tres movimientos el café, la librería y los encuentros, con menú móvil a pantalla completa, carta por pestañas, agenda de presentaciones de libros, horario con estado abierto o cerrado y cómo llegar. Estilo editorial con fotos reales, azul cobalto y el logo del piano.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Josefin+Sans:wght@300;400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Josefin+Sans:wght@200;300;400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: sereno, culto, cálido; frases cortas, como una carta escrita a mano.
    IDEA: una partitura en tres movimientos (café, librería, encuentros) tocada en tempo adagio.
-   PICTURE: fotos reales del local en marcos de página; un pentagrama con cabezal que recorre los tres temas.
-   COLOUR and TYPE: blanco papel, tinta, azul cobalto del cartel del piano; Bodoni Moda + Poppins (como su carta).
-   LAYOUT: portada editorial a dos columnas, banda azul fija con los movimientos, secciones a página completa. */
+   PICTURE: el cartel real (piano azul, ADAGIO espaciado, LIBROS Y CAFÉ) como portada; fotos reales en marcos que se revelan.
+   COLOUR and TYPE: blanco papel, tinta y azul cobalto del cartel; Josefin Sans para la marca, Bodoni Moda + Poppins (como su carta).
+   LAYOUT: portada de marca a dos columnas, banda azul fija con los movimientos, secciones a página completa. */
 :root{color-scheme:light dark;
  --bg:light-dark(#FBFAF6,#0D1124);--paper:light-dark(#F2EEE5,#151A33);--ink:light-dark(#17181D,#EEE9DE);
  --muted:light-dark(#5E5C57,#A9A6B8);--line:light-dark(#DAD4C7,#2A3050);
- --blue:light-dark(#2E56C7,#7D9BFF);--band:light-dark(#2449B4,#182A72);--on:#F7F4EC}
+ --blue:light-dark(#2E56C7,#7D9BFF);--band:light-dark(#2449B4,#182A72);--on:#F7F4EC;
+ --ease:cubic-bezier(.16,1,.3,1);--swing:cubic-bezier(.7,0,.2,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-padding-top:72px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;font-weight:300;overflow-x:clip}
+body.lock{overflow:hidden}
 img{display:block;width:100%;height:100%;object-fit:cover}
-figure,.ph,.agimg{position:relative}figure>img,.ph>img,.agimg>img{position:absolute;inset:0}
+figure,.ph,.agimg{position:relative;overflow:hidden}figure>img,.ph>img,.agimg>img{position:absolute;inset:0}
 a{color:inherit}
 h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0}
-h2{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(36px,5vw,56px);letter-spacing:-.01em}
 h3{font-size:24px}
 p{margin:0 0 1em;max-width:62ch}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
-.band{padding:clamp(64px,9vw,120px) 0}
+.band{padding:clamp(72px,10vw,130px) 0}
 .kicker{font-family:"Bodoni Moda",serif;font-style:italic;font-size:20px;color:var(--blue);margin-bottom:14px;display:block}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--blue);transition:transform .3s,background .3s}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn:hover{transform:translateY(-2px)}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--blue);transition:transform .5s var(--ease),color .4s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
+.btn{isolation:isolate}.btn:hover::before{transform:none}.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn.ghost:hover{color:var(--bg)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
+/* piano: teclas que se "tocan" */
+.pn .k{transform-box:fill-box;transform-origin:top}
+.pn.play .k{animation:key .5s var(--ease) both}
+@keyframes key{40%{transform:scaleY(.72)}}
+
 /* nav */
-.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
-.lock{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
-.lock svg{width:34px;height:28px}
-.lock b{font:400 15px "Josefin Sans",sans-serif;letter-spacing:.42em;display:block;line-height:1}
-.lock small{font:500 9px "Bodoni Moda",serif;letter-spacing:.18em;display:block;margin-top:4px;color:var(--muted)}
-.links{display:flex;gap:22px;font-size:14px}
-.links a{text-decoration:none;color:var(--muted)}.links a:hover{color:var(--ink)}
-@media(max-width:860px){.links{display:none}.nav .btn{padding:0 16px}}
+.nav{position:fixed;inset:0 0 auto;z-index:40;transition:transform .6s var(--ease),background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav.hide{transform:translateY(-100%)}
+.nav .wrap{display:flex;align-items:center;gap:26px;height:68px}
+.lock{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
+.lock svg{width:36px;height:29px;color:var(--blue)}
+.lock b{font:300 16px "Josefin Sans",sans-serif;letter-spacing:.46em;display:block;line-height:1}
+.lock small{font:500 9px "Bodoni Moda",serif;letter-spacing:.2em;display:block;margin-top:5px;color:var(--muted)}
+.links{display:flex;gap:26px;font-size:14px}
+.links a{text-decoration:none;color:var(--muted);position:relative;padding:6px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.links a:hover{color:var(--ink)}.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.burger{display:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;position:relative;z-index:60}
+.burger i{position:absolute;left:14px;right:14px;height:1.5px;background:currentColor;transition:transform .6s var(--ease),top .6s var(--ease)}
+.burger i:first-child{top:19px}.burger i:last-child{top:27px}
+body.menu-open .nav{z-index:55;background:transparent;border-color:transparent;backdrop-filter:none}body.menu-open .nav .lock{opacity:0;pointer-events:none}
+body.menu-open .burger{border-color:#ffffff55;background:transparent;color:#fff}
+body.menu-open .burger i:first-child{top:23px;transform:rotate(45deg)}
+body.menu-open .burger i:last-child{top:23px;transform:rotate(-45deg)}
+@media(max-width:900px){.links,.nav .navcta{display:none}.burger{display:block}}
+
+/* menú móvil */
+.mm{position:fixed;inset:0;z-index:50;background:var(--band);color:var(--on);display:flex;flex-direction:column;padding:88px max(6vw,22px) calc(26px + env(safe-area-inset-bottom));clip-path:circle(0 at calc(100% - 46px) 34px);transition:clip-path .9s var(--swing);visibility:hidden;overflow-y:auto}
+body.menu-open .mm{clip-path:circle(150% at calc(100% - 46px) 34px);visibility:visible}
+.mm::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#ffffff10 0 1px,transparent 1px 22px);pointer-events:none;transform-origin:left;transform:scaleX(0);transition:transform 1.4s .2s var(--ease)}
+body.menu-open .mm::before{transform:none}
+.mm .mark{position:absolute;top:18px;left:max(6vw,22px);display:flex;gap:11px;align-items:center;color:#fff;text-decoration:none}
+.mm .mark svg{width:36px;height:29px;color:#fff}.mm .mark svg path:first-child{fill:#fff}.mm .mark .k{stroke:var(--band)}
+.mm .mark b{font:300 16px "Josefin Sans";letter-spacing:.46em}
+.mm ol{list-style:none;margin:auto 0;padding:0;position:relative}
+.mm li{overflow:hidden;border-bottom:1px solid #ffffff26}
+.mm li a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;text-decoration:none;transform:translateY(110%);transition:transform .9s var(--ease)}
+body.menu-open .mm li a{transform:none}
+body.menu-open .mm li:nth-child(1) a{transition-delay:.25s}body.menu-open .mm li:nth-child(2) a{transition-delay:.32s}
+body.menu-open .mm li:nth-child(3) a{transition-delay:.39s}body.menu-open .mm li:nth-child(4) a{transition-delay:.46s}
+.mm .n{font:italic 400 15px "Bodoni Moda";opacity:.6;width:28px}
+.mm .t{font:400 clamp(38px,11vw,64px)/1 "Bodoni Moda",serif;letter-spacing:-.01em}
+.mm .t small{display:block;font:300 13px/1.4 Poppins;color:#DCE4FF;opacity:.85;margin-top:6px;letter-spacing:0}
+.mm .th{width:58px;height:58px;border-radius:50%;overflow:hidden;opacity:0;transform:scale(.4) rotate(-20deg);transition:opacity .6s,transform .9s var(--ease)}
+body.menu-open .mm .th{opacity:1;transform:none;transition-delay:.55s}
+.mm .foot{display:grid;gap:14px;margin-top:28px;opacity:0;transform:translateY(20px);transition:opacity .8s .6s,transform .8s .6s var(--ease)}
+body.menu-open .mm .foot{opacity:1;transform:none}
+.mm .row{display:flex;flex-wrap:wrap;gap:10px}
+.mm .btn{background:#fff;color:#1d2f80;border-color:#fff}.mm .btn.ghost{background:transparent;color:#fff;border-color:#ffffff66}
+.mm .st{font-size:14px;opacity:.85}
 
 /* hero */
-.hero{padding:clamp(28px,5vw,64px) 0 0}
-.hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero{padding:calc(68px + clamp(28px,5vw,64px)) 0 0;position:relative}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);align-items:center}
 .where{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .status{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
 .status i{width:8px;height:8px;border-radius:50%;background:#9A968C}
-.status.open i{background:#2FA36B;box-shadow:0 0 0 4px #2FA36B33}
-.name{font-size:clamp(84px,13vw,176px);font-style:italic;font-weight:400;letter-spacing:-.02em;line-height:.9;margin:18px 0 0;padding-bottom:.2em;display:flex}
-.name span{display:inline-block;animation:rise 1.1s cubic-bezier(.2,.7,.1,1) both}
-.lead{font-family:"Bodoni Moda",serif;font-size:clamp(22px,2.4vw,30px);line-height:1.25;max-width:22ch;margin-bottom:28px}
+.status.open i{background:#2FA36B;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #2FA36B22}}
+.sign{margin:clamp(26px,4vw,44px) 0 clamp(24px,3vw,36px);display:grid;justify-items:start;gap:14px}
+.sign .pn{width:clamp(92px,11vw,138px);height:auto;color:var(--blue);opacity:0;transform:translateY(16px);animation:in 1s .1s var(--ease) forwards}
+.word{font:200 clamp(52px,7vw,108px)/.9 "Josefin Sans",sans-serif;letter-spacing:.17em;margin:0;display:flex;margin-right:-.17em}
+.word span{display:inline-block;overflow:hidden;padding-top:.08em}
+.word span i{display:inline-block;font-style:normal;transform:translateY(105%);animation:up 1.2s var(--ease) forwards}
+.rule{width:100%;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:left;animation:grow 1.4s .7s var(--ease) forwards}
+.sub{font:500 clamp(13px,1.3vw,16px) "Bodoni Moda",serif;letter-spacing:.34em;opacity:0;animation:in 1s 1s var(--ease) forwards}
+@keyframes up{to{transform:none}}@keyframes grow{to{transform:none}}@keyframes in{to{opacity:1;transform:none}}
+.lead{font-family:"Bodoni Moda",serif;font-size:clamp(21px,2.2vw,28px);line-height:1.3;max-width:24ch;margin-bottom:28px;opacity:0;transform:translateY(16px);animation:in 1s 1.1s var(--ease) forwards}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.collage{position:relative;aspect-ratio:1/1.02}
-.collage figure{position:absolute;margin:0;overflow:hidden;border-radius:3px;box-shadow:0 30px 60px -30px #0007;animation:unveil 1.4s cubic-bezier(.7,0,.2,1) both}
-.collage .a{inset:0 18% 12% 0}
-.collage .b{width:38%;aspect-ratio:3/4;right:0;top:8%;animation-delay:.25s}
-.collage .c{width:44%;aspect-ratio:4/3;right:6%;bottom:0;animation-delay:.45s}
-.collage .a img{animation:drift 18s ease-in-out infinite alternate}
-.collage figcaption{position:absolute;left:12px;bottom:10px;color:#fff;font-size:12px;text-shadow:0 1px 8px #000a}
-@keyframes rise{from{transform:translateY(60%);opacity:0}}
-@keyframes unveil{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
-@keyframes drift{to{transform:scale(1.08) translate(-1.5%,-1%)}}
+.hero .cta,.hero .fine{opacity:0;transform:translateY(16px);animation:in 1s 1.25s var(--ease) forwards}
+.fine{font-size:13px;color:var(--muted);margin-top:16px}
+.collage{position:relative;aspect-ratio:1/1.08}
+.collage figure{position:absolute;margin:0;border-radius:2px;box-shadow:0 40px 70px -40px #000a;clip-path:inset(100% 0 0 0);animation:unveil 1.5s var(--swing) forwards}
+.collage .a{inset:0 18% 12% 0;animation-delay:.2s}
+.collage .b{width:38%;aspect-ratio:3/4;right:0;top:9%;animation-delay:.5s}
+.collage .c{width:46%;aspect-ratio:4/3;right:5%;bottom:0;animation-delay:.7s}
+.collage img{transform:scale(1.25);animation:settle 2.2s var(--ease) forwards}
+.collage .a img{animation-delay:.2s}.collage .b img{animation-delay:.5s}.collage .c img{animation-delay:.7s}
+@keyframes unveil{to{clip-path:inset(0)}}@keyframes settle{to{transform:scale(1.02)}}
+.collage figcaption{position:absolute;right:12px;top:10px;color:#fff;font-size:12px;text-shadow:0 1px 8px #000a}
+.badge{position:absolute;left:-46px;bottom:4%;width:128px;height:128px;z-index:2;background:var(--bg);border-radius:50%;padding:4px;color:var(--blue);opacity:0;animation:in 1s 1.4s forwards}
+.badge svg{width:100%;height:100%;animation:spin 26s linear infinite}
+.badge::after{content:"";position:absolute;inset:38%;border-radius:50%;background:var(--blue)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.top{grid-template-columns:1fr}.collage{max-width:620px;width:100%;justify-self:center}.badge{left:-8px;bottom:auto;top:-44px;width:100px;height:100px}}
+@media(max-width:600px){.sign{justify-items:center;text-align:center}.top>div:first-child{text-align:center}.where,.cta{justify-content:center}.lead{margin-inline:auto}.word{font-size:17vw;letter-spacing:.16em;margin-right:-.16em}}
 
-/* staff / recorrido */
-.staff{position:relative;margin-top:clamp(36px,6vw,72px);height:96px}
-.staff .lines{position:absolute;inset:18px 0 18px;background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 15px)}
-.staff .lines::after{content:"";position:absolute;inset:0;background:var(--bg);transform-origin:right;animation:draw 1.8s .6s cubic-bezier(.6,0,.2,1) both}
-@keyframes draw{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.notes{position:relative;display:grid;grid-template-columns:repeat(3,1fr);height:100%}
-.note{display:flex;align-items:center;gap:14px;text-decoration:none;padding-left:4%}
-.note .dot{width:22px;height:16px;border-radius:50%;background:var(--blue);transform:rotate(-20deg);flex:none;position:relative}
-.note .dot::after{content:"";position:absolute;right:0;bottom:8px;width:2px;height:46px;background:var(--blue)}
-.note:nth-child(2){transform:translateY(-14px)}.note:nth-child(3){transform:translateY(8px)}
-.note span{background:var(--bg);padding:2px 8px;white-space:nowrap;font-family:"Bodoni Moda",serif;font-size:clamp(17px,2vw,22px)}
-.note em{font-style:normal;color:var(--muted);font-size:13px;font-family:Poppins}
+/* cinta */
+.tape{margin-top:clamp(48px,7vw,96px);border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0}
+.tape div{display:inline-flex;gap:36px;animation:marq 40s linear infinite;font:italic 400 clamp(22px,3vw,34px) "Bodoni Moda",serif}
+.tape span{display:inline-flex;align-items:center;gap:36px}.tape span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue)}
+@keyframes marq{to{transform:translateX(-50%)}}
 
-/* movements */
-.movs{position:relative;height:330vh;background:var(--band);color:var(--on);margin-top:clamp(40px,6vw,80px)}
-.stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);padding:72px max(5vw,18px) 40px;max-width:1340px;margin:0 auto}
-.mtext{position:relative;min-height:360px}
-.mv{position:absolute;inset:0;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
-.mv.on{opacity:1;transform:none}
+/* movimientos */
+.movs{position:relative;height:340vh;background:var(--band);color:var(--on)}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(24px,5vw,80px);padding:84px max(5vw,18px) 64px;max-width:1340px;margin:0 auto}
+.big{position:absolute;right:-2vw;top:50%;font:italic 400 clamp(220px,34vw,520px)/1 "Bodoni Moda",serif;color:transparent;-webkit-text-stroke:1px #ffffff2a;transform:translateY(-50%);pointer-events:none;white-space:nowrap}
+.mtext{position:relative;min-height:380px;z-index:1}
+.mv{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.mv.on{pointer-events:auto}
+.mv .ln{overflow:hidden;display:block}
+.mv .ln>*{display:block;transform:translateY(110%);opacity:0;transition:transform 1s var(--ease),opacity .6s}
+.mv.on .ln>*{transform:none;opacity:1}
+.mv.on .ln:nth-child(2)>*{transition-delay:.08s}.mv.on .ln:nth-child(3)>*{transition-delay:.16s}.mv.on .ln:nth-child(4)>*{transition-delay:.24s}
+.mv.out .ln>*{transform:translateY(-110%);opacity:0;transition-duration:.6s}
 .mv .num{font-family:"Bodoni Moda",serif;font-style:italic;font-size:22px;opacity:.75}
-.mv h2{font-size:clamp(40px,6vw,76px);margin:10px 0 18px}
+.mv h2{font-size:clamp(42px,6vw,80px);margin:12px 0 18px}
 .mv p{font-size:17px;opacity:.9}
-.mv a{color:var(--on);font-weight:500}
-.mimg{position:relative;height:min(70svh,640px)}
-.mimg figure{position:absolute;inset:0;margin:0;overflow:hidden;border-radius:3px;clip-path:inset(0 0 0 100%);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
-.mimg figure.on{clip-path:inset(0)}
-.mimg figure img{transform:scale(1.12);transition:transform 2.4s cubic-bezier(.2,.7,.1,1)}
-.mimg figure.on img{transform:scale(1)}
-.pbar{position:absolute;left:max(5vw,18px);right:max(5vw,18px);bottom:26px;height:40px}
-.pbar .ls{position:absolute;inset:0;background:repeating-linear-gradient(#ffffff40 0 1px,transparent 1px 10px)}
-.pbar .head{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff;left:0}
-.pbar .lbl{position:absolute;top:-24px;font-size:12px;opacity:.7;transform:translateX(-50%)}
-@media(max-width:760px){.stick{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:center;padding-top:76px;padding-bottom:84px}.mimg{height:38svh;order:-1}.mtext{min-height:290px}.mv h2{font-size:40px}.mv p{font-size:15px}}
+.mv a{color:var(--on);font-weight:500;text-underline-offset:5px}
+.mimg{position:relative;height:min(68svh,640px);z-index:1}
+.mimg figure{position:absolute;inset:0;margin:0;border-radius:2px;will-change:clip-path}
+.mimg img{will-change:transform}
+.pbar{position:absolute;left:max(5vw,18px);right:max(5vw,18px);bottom:24px;height:34px;z-index:1}
+.pbar .ls{position:absolute;inset:0;background:repeating-linear-gradient(#ffffff40 0 1px,transparent 1px 8.5px)}
+.pbar .fill{position:absolute;inset:0;background:repeating-linear-gradient(#fff 0 1px,transparent 1px 8.5px);clip-path:inset(0 100% 0 0)}
+.pbar .lbl{position:absolute;top:-24px;font:italic 14px "Bodoni Moda";opacity:.5;transform:translateX(-50%);transition:opacity .4s}
+.pbar .lbl.on{opacity:1}
+@media(max-width:760px){.stick{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:center;padding-top:84px;padding-bottom:80px;gap:20px}.mimg{height:40svh;order:-1}.mtext{min-height:280px}.mv h2{font-size:42px}.mv p{font-size:15px}.big{top:auto;bottom:6%;transform:none}}
+
+/* revelados */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.ri{clip-path:inset(12% 8% 12% 8%);transition:clip-path 1.4s var(--swing)}
+.ri img{transform:scale(1.2);transition:transform 1.8s var(--ease)}
+.ri.in{clip-path:inset(0)}.ri.in img{transform:scale(1)}
+[data-speed]{will-change:transform}
 
 /* café */
-.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:start}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 22px}
-.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:400 14px Poppins,sans-serif;cursor:pointer}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:400 14px Poppins,sans-serif;cursor:pointer;transition:background .4s,color .4s,border-color .4s}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.menu{list-style:none;margin:0;padding:0}
-.menu li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.menu{list-style:none;margin:0;padding:0;min-height:430px}
+.menu li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line);animation:item .7s var(--ease) both}
+@keyframes item{from{opacity:0;transform:translateY(14px)}}
 .menu b{font-family:"Bodoni Moda",serif;font-weight:500;font-size:20px;display:flex;gap:10px;align-items:baseline}
 .menu b::after{content:"";flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px)}
 .menu .pr{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
 .menu small{grid-column:1/-1;color:var(--muted);font-size:14px}
-.tag{font:500 11px Poppins;color:var(--blue);border:1px solid currentColor;border-radius:99px;padding:1px 8px}
-.fine{font-size:13px;color:var(--muted);margin-top:16px}
-.plates{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:sticky;top:90px}
-.plates figure{margin:0;overflow:hidden;border-radius:3px;aspect-ratio:3/4;position:relative}
+.tag{font:500 11px Poppins;color:var(--blue);border:1px solid currentColor;border-radius:99px;padding:1px 8px;white-space:nowrap}
+.plates{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:sticky;top:96px}
+.plates figure{margin:0;border-radius:2px;aspect-ratio:3/4}
 .plates figure:first-child{grid-column:1/-1;aspect-ratio:16/11}
-.plates img{transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}.plates figure:hover img{transform:scale(1.05)}
 .plates figcaption,.shelf figcaption{position:absolute;left:12px;bottom:10px;color:#fff;font-size:13px;text-shadow:0 1px 8px #000b}
-@media(max-width:860px){.split{grid-template-columns:1fr}.plates{position:static}}
+@media(max-width:900px){.split{grid-template-columns:1fr}.plates{position:static}.menu{min-height:0}}
+
+/* cita */
+.quote{text-align:center;padding:clamp(80px,12vw,160px) 0;position:relative}
+.quote blockquote{margin:0 auto;max-width:18ch;font:italic 400 clamp(36px,6vw,76px)/1.08 "Bodoni Moda",serif;text-wrap:balance}
+.quote blockquote .w{display:inline-block;opacity:.12;transition:opacity .5s}
+.quote blockquote .w.lit{opacity:1}
+.quote cite{display:block;margin-top:22px;font:400 15px Poppins;color:var(--muted);font-style:normal}
+.quote .pn{width:56px;height:auto;color:var(--blue);margin:0 auto 26px;display:block}
 
 /* librería */
 .lib{background:var(--paper)}
 .libhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:36px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chips span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;background:var(--bg)}
-.shelf{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
-.shelf figure{flex:0 0 clamp(240px,30vw,380px);aspect-ratio:3/4;margin:0;scroll-snap-align:start;position:relative;overflow:hidden;border-radius:3px}
-.arrows{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
-.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.shelf{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}
+.shelf::-webkit-scrollbar{display:none}
+.shelf figure{flex:0 0 clamp(250px,30vw,390px);aspect-ratio:3/4;margin:0;scroll-snap-align:start;border-radius:2px}
+.shelf img{transition:transform 1.2s var(--ease)}.shelf figure:hover img{transform:scale(1.05)}
+.shbar{display:flex;align-items:center;gap:16px;margin-top:14px}
+.prog{flex:1;height:1px;background:var(--line);position:relative}.prog i{position:absolute;left:0;top:-1px;height:3px;background:var(--blue);width:20%}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer;transition:background .3s,color .3s}
+.arrows button:hover{background:var(--ink);color:var(--bg)}
 .perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px;border-top:1px solid var(--line);padding-top:28px}
 .perks p{font-size:15px;color:var(--muted)}.perks h3{font-size:22px;margin-bottom:8px}
 @media(max-width:760px){.libhead,.perks{grid-template-columns:1fr}}
 
 /* agenda */
-.ag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
-.ev{display:grid;grid-template-columns:110px minmax(0,1fr);gap:22px;padding:24px 0;border-top:1px solid var(--line)}
+.ag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px)}
+.ev{display:grid;grid-template-columns:110px minmax(0,1fr);gap:22px;padding:24px 0;border-top:1px solid var(--line);position:relative}
+.ev::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.ev:hover::before{transform:none}
 .ev:last-child{border-bottom:1px solid var(--line)}
 .day{font-family:"Bodoni Moda",serif;line-height:1}
 .day b{display:block;font-size:64px;font-weight:500}
@@ -149,92 +227,106 @@ p{margin:0 0 1em;max-width:62ch}
 .ev p{font-size:15px;color:var(--muted);margin-bottom:8px}
 .ev .meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
 .soon{color:var(--blue);font-weight:500}
-.past{margin-top:40px}
-.past h3{font-size:20px;margin-bottom:14px}
+.past{margin-top:44px}.past h3{font-size:20px;margin-bottom:14px}
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.pgrid figure{margin:0}.pgrid .ph{aspect-ratio:4/5;overflow:hidden;border-radius:3px}
+.pgrid figure{margin:0;overflow:visible}.pgrid .ph{aspect-ratio:4/5;border-radius:2px}
 .pgrid figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
-.agimg{aspect-ratio:4/5;overflow:hidden;border-radius:3px;margin-bottom:20px}
-@media(max-width:860px){.ag{grid-template-columns:1fr}.agimg{aspect-ratio:16/10}}
+.agimg{aspect-ratio:4/5;border-radius:2px;margin-top:22px}
+@media(max-width:900px){.ag{grid-template-columns:1fr}.agimg{aspect-ratio:16/10}}
 @media(max-width:520px){.ev{grid-template-columns:76px minmax(0,1fr);gap:14px}.day b{font-size:46px}.pgrid{grid-template-columns:1fr 1fr}.pgrid figure:last-child{display:none}}
 
-/* visit */
+/* visita */
 .visit{background:var(--band);color:var(--on)}
 .visit .kicker{color:#C9D5FF}
-.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
 .hours{width:100%;border-collapse:collapse;margin:22px 0;font-size:16px}
 .hours td{padding:10px 0;border-bottom:1px solid #ffffff2e}
 .hours td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .hours tr.today td{font-weight:600}
 .hours tr.today td:first-child::after{content:" · hoy";font-weight:300;opacity:.75}
 .addr{font-family:"Bodoni Moda",serif;font-size:clamp(26px,3vw,36px);line-height:1.2;margin:8px 0 18px}
-.visit .btn{background:#fff;color:#1d2f80;border-color:#fff}.visit .btn.ghost{background:transparent;color:#fff;border-color:#ffffff66}
+.visit .btn{background:#fff;color:#1d2f80;border-color:#fff}.visit .btn::before{background:#0D1124}.visit .btn:hover{color:#fff}
+.visit .btn.ghost{background:transparent;color:#fff;border-color:#ffffff66}
 .vpics{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
-.vpics figure{margin:0;overflow:hidden;border-radius:3px;aspect-ratio:3/4}
-.vpics figure:last-child{margin-top:48px}
+.vpics figure{margin:0;border-radius:2px;aspect-ratio:3/4}
+.vpics figure:last-child{margin-top:56px}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .facts span{border:1px solid #ffffff40;border-radius:999px;padding:5px 12px;font-size:13px}
-@media(max-width:860px){.vgrid{grid-template-columns:1fr}}
+@media(max-width:900px){.vgrid{grid-template-columns:1fr}}
 footer{padding:36px 0;font-size:13px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-
-.rv{opacity:0;transform:translateY(36px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.1,1)}
-.rv.in{opacity:1;transform:none}
-@media(max-width:860px){.hero .top{grid-template-columns:1fr}.collage{max-width:560px}}
-@media(max-width:600px){.name{font-size:96px}.staff{height:auto}.staff .lines{display:none}.notes{grid-template-columns:1fr;gap:6px}.note,.note:nth-child(n){transform:none;padding:6px 0}.note .dot::after{height:26px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer .lock{margin:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.rv{opacity:1;transform:none}.ri{clip-path:none}.tape div,.badge svg{animation:none!important}.quote blockquote .w{opacity:1}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="piano" viewBox="0 0 100 80"><path fill="currentColor" d="M8 0H46C58 0 62 9 64 18 66 28 72 33 82 36 93 39 98 46 98 56V80H2V6C2 3 4 0 8 0Z"/><g fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"><path d="M10 50V68a3.6 3.6 0 0 0 7.2 0V50M22 50V68a3.6 3.6 0 0 0 7.2 0V50M34 50V68a3.6 3.6 0 0 0 7.2 0V50M46 50V68a3.6 3.6 0 0 0 7.2 0V50M58 50V68a3.6 3.6 0 0 0 7.2 0V50M70 50V68a3.6 3.6 0 0 0 7.2 0V50M82 50V68a3.6 3.6 0 0 0 7.2 0V50"/></g></symbol>
+<symbol id="body" viewBox="0 0 100 80"><path fill="currentColor" d="M8 0H46C58 0 62 9 64 18 66 28 72 33 82 36 93 39 98 46 98 56V80H2V6C2 3 4 0 8 0Z"/></symbol>
 </defs></svg>
 
-<header class="nav"><div class="wrap">
- <a class="lock" href="#inicio" aria-label="Adagio, libros y café"><svg style="color:var(--blue)"><use href="#piano"/></svg><span><b>ADAGIO</b><small>LIBROS Y CAFÉ</small></span></a>
+<header class="nav" id="nav"><div class="wrap">
+ <a class="lock" href="#inicio" aria-label="Adagio, libros y café"><svg class="pn" viewBox="0 0 100 80"><use href="#body"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" class="keys"></g></svg><span><b>ADAGIO</b><small>LIBROS Y CAFÉ</small></span></a>
  <nav class="links" aria-label="Secciones"><a href="#cafe">Carta</a><a href="#libreria">Librería</a><a href="#agenda">Agenda</a><a href="#visita">Visitanos</a></nav>
- <a class="btn" href="#agenda">Ver agenda</a>
+ <a class="btn navcta" href="#agenda">Ver agenda</a>
+ <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mm"><i></i><i></i></button>
 </div></header>
+
+<div class="mm" id="mm" aria-hidden="true">
+ <a class="mark" href="#inicio" data-close><svg class="pn" viewBox="0 0 100 80"><use href="#body"/><g fill="none" stroke-width="2.6" stroke-linecap="round" class="keys"></g></svg><b>ADAGIO</b></a>
+ <ol>
+  <li><a href="#cafe" data-close><span class="n">I</span><span class="t">Carta<small>Café de especialidad, tés de la casa y tortas</small></span><span class="th"><img src="img/latte-mano.jpg" alt=""></span></a></li>
+  <li><a href="#libreria" data-close><span class="n">II</span><span class="t">Librería<small>Estanterías de piso a techo</small></span><span class="th"><img src="img/estanterias.jpg" alt=""></span></a></li>
+  <li><a href="#agenda" data-close><span class="n">III</span><span class="t">Agenda<small>Presentaciones de libros en diciembre</small></span><span class="th"><img src="img/terraza-tarde.jpg" alt=""></span></a></li>
+  <li><a href="#visita" data-close><span class="n">IV</span><span class="t">Visitanos<small>Horario y cómo llegar</small></span><span class="th"><img src="img/fachada-dia.jpg" alt=""></span></a></li>
+ </ol>
+ <div class="foot">
+  <div class="st" id="mmst">Gral. Gregorio Suárez 2741 · Punta Carretas</div>
+  <div class="row"><a class="btn" href="tel:+59897693780">Llamar · 097 693 780</a><a class="btn ghost" href="https://www.instagram.com/adagio_libreriacafe/">Instagram</a></div>
+ </div>
+</div>
 
 <main id="inicio">
 <section class="hero">
  <div class="wrap top">
   <div>
-   <div class="where"><span class="status" id="status"><i></i><span>Horario</span></span><span>Gral. Gregorio Suárez 2741 · Punta Carretas</span></div>
-   <h1 class="name" aria-label="Adagio"><span>A</span><span style="animation-delay:.06s">d</span><span style="animation-delay:.12s">a</span><span style="animation-delay:.18s">g</span><span style="animation-delay:.24s">i</span><span style="animation-delay:.3s">o</span></h1>
+   <div class="where"><span class="status" id="status"><i></i><span>Horario</span></span><span>Punta Carretas, Montevideo</span></div>
+   <div class="sign">
+    <svg class="pn" id="heroPiano" viewBox="0 0 100 80" aria-hidden="true"><use href="#body"/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" class="keys"></g></svg>
+    <h1 class="word" aria-label="Adagio"><span><i>A</i></span><span><i style="animation-delay:.07s">D</i></span><span><i style="animation-delay:.14s">A</i></span><span><i style="animation-delay:.21s">G</i></span><span><i style="animation-delay:.28s">I</i></span><span><i style="animation-delay:.35s">O</i></span></h1>
+    <div class="rule"></div>
+    <div class="sub">LIBROS Y CAFÉ</div>
+   </div>
    <p class="lead">Librería, café de especialidad y centro cultural. Un lugar para leer sin apuro y encontrarse alrededor de un libro.</p>
-   <div class="cta"><a class="btn" href="#cafe">Ver la carta</a><a class="btn ghost" href="https://www.google.com/maps/place/Adagio+Librer%C3%ADa+caf%C3%A9/@-34.9182684,-56.1595107,17z/data=!3m1!4b1!4m6!3m5!1s0x959f81ee611a8329:0xbd440b75333925e2!8m2!3d-34.9182684!4d-56.1595107!16s%2Fg%2F11l5y6sgpd">Cómo llegar</a></div>
+   <div class="cta"><a class="btn" href="#cafe">Ver la carta</a><a class="btn ghost" href="#agenda">Próximas presentaciones</a></div>
    <p class="fine">4,8 en Google · 270 reseñas</p>
   </div>
   <div class="collage" aria-label="Fotos de Adagio">
-   <figure class="a"><img src="img/cartas-piano.jpg" alt="Salón con piano, estanterías y cartas colgadas del techo"><figcaption>El salón del piano</figcaption></figure>
-   <figure class="b"><img src="img/latte-mano.jpg" alt="Capuchino con arte latte servido en mano"></figure>
-   <figure class="c"><img src="img/terraza-noche.jpg" alt="Lectura en la terraza de noche con guirnaldas de luces"></figure>
+   <figure class="a" data-speed="-.04"><img src="img/cartas-piano.jpg" alt="Salón con piano, estanterías y cartas colgadas del techo"><figcaption>El salón del piano</figcaption></figure>
+   <figure class="b" data-speed=".08"><img src="img/latte-mano.jpg" alt="Capuchino con arte latte servido en mano"></figure>
+   <figure class="c" data-speed=".14"><img src="img/terraza-noche.jpg" alt="Lectura en la terraza de noche con guirnaldas de luces"></figure>
+   <div class="badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text font-family="Poppins" font-size="10.4" letter-spacing="2.6" fill="currentColor"><textPath href="#circ">LIBRERÍA · CAFÉ · CENTRO CULTURAL · </textPath></text></svg></div>
   </div>
  </div>
- <div class="wrap"><div class="staff" aria-label="Recorrido">
-  <div class="lines"></div>
-  <div class="notes">
-   <a class="note" href="#cafe"><i class="dot"></i><span>Café <em>· I</em></span></a>
-   <a class="note" href="#libreria"><i class="dot"></i><span>Librería <em>· II</em></span></a>
-   <a class="note" href="#agenda"><i class="dot"></i><span>Encuentros <em>· III</em></span></a>
-  </div>
+ <div class="tape" aria-hidden="true"><div>
+  <span>Café de especialidad</span><span>Libros</span><span>Presentaciones</span><span>Música en vivo</span><span>Terraza</span><span>Tés de la casa</span>
+  <span>Café de especialidad</span><span>Libros</span><span>Presentaciones</span><span>Música en vivo</span><span>Terraza</span><span>Tés de la casa</span>
  </div></div>
 </section>
 
 <section class="movs" id="movs" aria-label="Tres movimientos">
  <div class="stick">
+  <div class="big" id="big" aria-hidden="true">I</div>
   <div class="mtext">
-   <div class="mv on"><span class="num">Primer movimiento</span><h2>El café, a su tiempo</h2><p>Espresso, filtrados en V60, Chemex o AeroPress, tés de la casa y tortas caseras. La tres leches es la que más piden.</p><a href="#cafe">Ver la carta →</a></div>
-   <div class="mv"><span class="num">Segundo movimiento</span><h2>Libros de piso a techo</h2><p>Estanterías para recorrer con la taza en la mano, novedades elegidas una por una y rincones para quedarse leyendo.</p><a href="#libreria">Entrar a la librería →</a></div>
-   <div class="mv"><span class="num">Tercer movimiento</span><h2>Encuentros entre páginas</h2><p>Presentaciones de libros con sus autores, música en vivo y noches en la terraza. Las actividades son con reserva.</p><a href="#agenda">Ver la agenda →</a></div>
+   <div class="mv on"><span class="ln"><span class="num">Primer movimiento</span></span><span class="ln"><h2>El café, a su tiempo</h2></span><span class="ln"><p>Espresso, filtrados en V60, Chemex o AeroPress, tés de la casa y tortas caseras. La tres leches es la que más piden.</p></span><span class="ln"><a href="#cafe">Ver la carta →</a></span></div>
+   <div class="mv"><span class="ln"><span class="num">Segundo movimiento</span></span><span class="ln"><h2>Libros de piso a techo</h2></span><span class="ln"><p>Estanterías para recorrer con la taza en la mano, novedades elegidas una por una y rincones para quedarse leyendo.</p></span><span class="ln"><a href="#libreria">Entrar a la librería →</a></span></div>
+   <div class="mv"><span class="ln"><span class="num">Tercer movimiento</span></span><span class="ln"><h2>Encuentros entre páginas</h2></span><span class="ln"><p>Presentaciones de libros con sus autores, música en vivo y noches en la terraza. Las actividades son con reserva.</p></span><span class="ln"><a href="#agenda">Ver la agenda →</a></span></div>
   </div>
   <div class="mimg">
-   <figure class="on"><img src="img/v60.jpg" alt="Café filtrado en V60"></figure>
+   <figure><img src="img/v60.jpg" alt="Café filtrado en V60"></figure>
    <figure><img src="img/estanterias.jpg" alt="Estanterías llenas de libros"></figure>
    <figure><img src="img/terraza-encuentro.jpg" alt="Encuentro en la terraza bajo guirnaldas de luces"></figure>
   </div>
-  <div class="pbar" aria-hidden="true"><div class="ls"></div><span class="lbl" style="left:16.6%">I</span><span class="lbl" style="left:50%">II</span><span class="lbl" style="left:83.3%">III</span><div class="head" id="head"></div></div>
+  <div class="pbar" aria-hidden="true"><div class="ls"></div><div class="fill" id="fill"></div><span class="lbl on" style="left:16.6%">I · café</span><span class="lbl" style="left:50%">II · libros</span><span class="lbl" style="left:83.3%">III · encuentros</span></div>
  </div>
 </section>
 
@@ -247,12 +339,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
    <ul class="menu" id="menu" role="tabpanel"></ul>
    <p class="fine">Selección de la carta publicada por Adagio. Precios en pesos uruguayos; pueden cambiar.</p>
   </div>
-  <div class="plates rv">
-   <figure><img src="img/mesa-merienda.jpg" alt="Mesa con capuchinos, galletas, tostada de palta y torta" loading="lazy"><figcaption>Merienda</figcaption></figure>
-   <figure><img src="img/tostada-piano.jpg" alt="Avocado toast servido sobre el teclado del piano" loading="lazy"><figcaption>Avocado toast</figcaption></figure>
-   <figure><img src="img/te-flor.jpg" alt="Té en hebras en taza de vidrio" loading="lazy"><figcaption>Tés de la casa</figcaption></figure>
+  <div class="plates">
+   <figure class="ri"><img src="img/mesa-merienda.jpg" alt="Mesa con capuchinos, galletas, tostada de palta y torta" loading="lazy"><figcaption>Merienda</figcaption></figure>
+   <figure class="ri"><img src="img/tostada-piano.jpg" alt="Avocado toast servido sobre el teclado del piano" loading="lazy"><figcaption>Avocado toast</figcaption></figure>
+   <figure class="ri"><img src="img/te-flor.jpg" alt="Té en hebras en taza de vidrio" loading="lazy"><figcaption>Tés de la casa</figcaption></figure>
   </div>
  </div>
+</section>
+
+<section class="quote">
+ <svg class="pn" id="quotePiano" viewBox="0 0 100 80" aria-hidden="true"><use href="#body"/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" class="keys"></g></svg>
+ <blockquote id="quote">El mundo cambia si dos se miran y se reconocen</blockquote>
+ <cite>Octavio Paz, en la carta de Adagio</cite>
 </section>
 
 <section class="band lib" id="libreria">
@@ -262,7 +360,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
    <div><p>Adagio es primero una librería: estanterías de piso a techo, mesas para leer y una selección que se renueva. En noviembre sumaron novedades elegidas en la distribuidora Escaramuza.</p>
    <div class="chips"><span>Narrativa</span><span>Literatura juvenil y fantasía</span><span>Novedades</span><span>Recomendaciones de la casa</span></div></div>
   </div>
-  <div class="shelf" id="shelf" tabindex="0" aria-label="Fotos de la librería">
+  <div class="shelf rv" id="shelf" tabindex="0" aria-label="Fotos de la librería">
    <figure><img src="img/libreria-salon.jpg" alt="Salón de la librería con estanterías y mesas" loading="lazy"><figcaption>El salón</figcaption></figure>
    <figure><img src="img/librero.jpg" alt="Librero acomodando libros en la estantería" loading="lazy"><figcaption>Siempre acomodando</figcaption></figure>
    <figure><img src="img/lectoras.jpg" alt="Dos lectoras eligiendo libros" loading="lazy"><figcaption>Para recorrer</figcaption></figure>
@@ -271,7 +369,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
    <figure><img src="img/vidriera-libros.jpg" alt="Libros exhibidos en la vidriera" loading="lazy"><figcaption>Vidriera</figcaption></figure>
    <figure><img src="img/lector.jpg" alt="Lector hojeando un libro entre estanterías" loading="lazy"><figcaption>Sin apuro</figcaption></figure>
   </div>
-  <div class="arrows"><button type="button" id="prev" aria-label="Anterior">←</button><button type="button" id="next" aria-label="Siguiente">→</button></div>
+  <div class="shbar"><div class="prog"><i id="prog"></i></div><div class="arrows"><button type="button" id="prev" aria-label="Anterior">←</button><button type="button" id="next" aria-label="Siguiente">→</button></div></div>
   <div class="perks rv">
    <div><h3>Leer con un café</h3><p>Mesas junto a los libros y Wi-Fi gratis: también es un buen lugar para trabajar con la computadora.</p></div>
    <div><h3>La terraza</h3><p>Un patio verde con toldos y guirnaldas de luces, para leer de día y para los encuentros de la tarde.</p></div>
@@ -286,7 +384,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
    <span class="kicker">III · Encuentros</span>
    <h2>Próximas presentaciones</h2>
    <p style="margin-top:18px">Diciembre, entre libros y encuentros: autores que cuentan el proceso de su obra y un espacio de intercambio entre lectores.</p>
-   <div class="agimg"><img src="img/terraza-tarde.jpg" alt="Público escuchando una presentación en la terraza" loading="lazy"></div>
+   <div class="agimg ri"><img src="img/terraza-tarde.jpg" alt="Público escuchando una presentación en la terraza" loading="lazy"></div>
   </div>
   <div class="rv">
    <div id="events"></div>
@@ -313,30 +411,49 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
    <p>Teléfono y reservas: <a href="tel:+59897693780">097 693 780</a></p>
    <div class="facts"><span>Terraza</span><span>Wi-Fi gratis</span><span>Para llevar</span><span>Delivery</span><span>Opciones sin gluten</span><span>Estacionamiento en la calle</span></div>
   </div>
-  <div class="vpics rv">
-   <figure><img src="img/fachada-dia.jpg" alt="Fachada blanca y azul con mesas en la vereda" loading="lazy"></figure>
-   <figure><img src="img/entrada-noche.jpg" alt="Entrada iluminada de noche" loading="lazy"></figure>
+  <div class="vpics">
+   <figure class="ri" data-speed="-.05"><img src="img/fachada-dia.jpg" alt="Fachada blanca y azul con mesas en la vereda" loading="lazy"></figure>
+   <figure class="ri" data-speed=".07"><img src="img/entrada-noche.jpg" alt="Entrada iluminada de noche" loading="lazy"></figure>
   </div>
  </div>
 </section>
 </main>
 
-<footer><div class="wrap"><span>Adagio · Librería, café de especialidad y centro cultural</span><span>Demo de presentación por Digital Builders · Fotos y datos de los perfiles oficiales de Adagio en Google Maps e Instagram</span></div></footer>
+<footer><div class="wrap"><a class="lock" href="#inicio"><svg class="pn" viewBox="0 0 100 80"><use href="#body"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" class="keys"></g></svg><span><b>ADAGIO</b><small>LIBROS Y CAFÉ</small></span></a><span>Demo de presentación por Digital Builders · Fotos y datos de los perfiles oficiales de Adagio en Google Maps e Instagram</span></div></footer>
 
 <script>
 {
-const TZ='America/Montevideo';
-const nowUY=()=>new Date(new Date().toLocaleString('en-US',{timeZone:TZ}));
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// horario: 0=domingo
+// teclas del piano (logo)
+const keys=[10,22,34,46,58,70,82].map(x=>`<path class="k" d="M${x} 50V68a3.6 3.6 0 0 0 7.2 0V50"/>`).join('');
+$$('.keys').forEach(g=>g.innerHTML=keys);
+$$('.mm .keys').forEach(g=>g.setAttribute('stroke','#2449B4'));
+const play=svg=>{if(reduce)return;svg.classList.remove('play');void svg.offsetWidth;svg.querySelectorAll('.k').forEach((k,i)=>k.style.animationDelay=(i*.07)+'s');svg.classList.add('play')};
+setTimeout(()=>play($('#heroPiano')),900);
+$$('.lock').forEach(l=>l.addEventListener('mouseenter',()=>play(l.querySelector('svg'))));
+
+// horario
+const TZ='America/Montevideo',nowUY=()=>new Date(new Date().toLocaleString('en-US',{timeZone:TZ}));
 const H=[[10,0,20,30],null,[14,0,20,0],[14,0,20,0],[14,0,20,0],[10,0,20,30],[10,0,20,30]];
 const DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 const f=(h,m)=>h+(m?':'+String(m).padStart(2,'0'):'');
 const n=nowUY(),d=n.getDay(),mins=n.getHours()*60+n.getMinutes();
-document.getElementById('hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'today':''}"><td>${DN[i]}</td><td>${H[i]?f(H[i][0],H[i][1])+' a '+f(H[i][2],H[i][3])+' h':'Cerrado'}</td></tr>`).join('');
-const st=document.getElementById('status'),t=H[d];
-if(t&&mins>=t[0]*60+t[1]&&mins<t[2]*60+t[3]){st.classList.add('open');st.lastChild.textContent='Abierto hasta las '+f(t[2],t[3])}
-else{let k=d,txt='';for(let j=0;j<8;j++){const h=H[k];if(h&&(j>0||mins<h[0]*60+h[1])){txt=(j===0?'hoy':j===1?'mañana':DN[k].toLowerCase())+' a las '+f(h[0],h[1]);break}k=(k+1)%7}st.lastChild.textContent='Cerrado · abre '+txt}
+$('#hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'today':''}"><td>${DN[i]}</td><td>${H[i]?f(H[i][0],H[i][1])+' a '+f(H[i][2],H[i][3])+' h':'Cerrado'}</td></tr>`).join('');
+const st=$('#status'),t=H[d];let stTxt;
+if(t&&mins>=t[0]*60+t[1]&&mins<t[2]*60+t[3]){st.classList.add('open');stTxt='Abierto hasta las '+f(t[2],t[3])}
+else{let k=d,x='';for(let j=0;j<8;j++){const h=H[k];if(h&&(j>0||mins<h[0]*60+h[1])){x=(j===0?'hoy':j===1?'mañana':DN[k].toLowerCase())+' a las '+f(h[0],h[1]);break}k=(k+1)%7}stTxt='Cerrado · abre '+x}
+st.lastChild.textContent=stTxt;
+$('#mmst').textContent=stTxt+' · Gral. Gregorio Suárez 2741, Punta Carretas';
+
+// menú móvil
+const mm=$('#mm'),bg=$('#burger');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);document.body.classList.toggle('lock',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');mm.setAttribute('aria-hidden',!o);if(o){$('#nav').classList.remove('hide');setTimeout(()=>play(mm.querySelector('.pn')),500)}};
+bg.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+mm.addEventListener('click',e=>{if(e.target.closest('[data-close]'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+addEventListener('resize',()=>{if(innerWidth>900)setMenu(false)});
 
 // carta
 const M={
@@ -345,45 +462,69 @@ const M={
 'Dulces':[['Torta tres leches','',260,'La más pedida'],['Carrot cake','',320],['Torta de chocolate','',320],['Torta vasca','',270],['Brownie','Con dulce de leche o helado',250],['Rol de canela','',200],['Carrot cake sin gluten','Sin gluten y sin azúcar',340]],
 'Salados':[['Avocado toast','Pan de campo, queso crema, huevos revueltos y palta',320],['Salmón ovo toast','Salmón ahumado, eneldo, palta y huevo',420],['Huevo poché','Pan de campo, palta y mix de semillas',300],['Arepa clásica','Queso crema, panceta, palta y huevo',360,'Sin gluten'],['Arepa de bondiola braseada','Horneada 6 horas, muzza y cebolla encurtida',300,'Sin gluten'],['Tequeños','Cocina venezolana, con salsa de la casa',240]],
 'Para compartir':[['Merienda para 2','Bebida fría, dos cafés o tés, torta, tostón o sándwich, scones o pão de queijo y galletas',1200],['Menú del día','Incluye bebida y postre',630],['Café + medialuna de jamón y queso','',280],['Café + scon con mermelada y queso','',250]]};
-const tabs=document.getElementById('tabs'),menu=document.getElementById('menu');
+const tabs=$('#tabs'),menu=$('#menu');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const show=k=>{[...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
- menu.innerHTML=M[k].map(([a,b,p,tg])=>`<li><b>${esc(a)}${tg?` <span class="tag">${esc(tg)}</span>`:''}</b><span class="pr">$ ${p.toLocaleString('es-UY')}</span>${b?`<small>${esc(b)}</small>`:''}</li>`).join('')};
+ menu.innerHTML=M[k].map(([a,b,p,tg],i)=>`<li style="animation-delay:${i*.05}s"><b>${esc(a)}${tg?` <span class="tag">${esc(tg)}</span>`:''}</b><span class="pr">$ ${p.toLocaleString('es-UY')}</span>${b?`<small>${esc(b)}</small>`:''}</li>`).join('')};
 tabs.innerHTML=Object.keys(M).map(k=>`<button type="button" role="tab" data-k="${k}">${k}</button>`).join('');
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
 show('Café');
 
-// agenda: solo eventos que todavía no terminaron
+// agenda: solo eventos que no terminaron
 const E=[
  ['2026-12-11T18:30:00-03:00','Vínculos en tensión','Laura Di Carlo y Cecilia Marrero','Un libro sobre lo que impacta el trabajo cotidiano y no siempre se nombra: tensiones, desgaste, poder y emociones en las organizaciones.','17 h'],
  ['2026-12-17T18:30:00-03:00','El juramento de las estrellas','Camila Tierno','Novela de fantasía: seis jóvenes elegidos por los dioses del Olimpo y un juramento que nunca debió romperse.','18 h'],
  ['2026-12-18T17:30:00-03:00','El plumaje de los pájaros','Héctor de Souza','Relatos donde la vida y la memoria se entrelazan. Un conversatorio sobre el proceso creativo y la escritura.','17 h']];
-const now=Date.now(),up=E.filter(e=>new Date(e[0]).getTime()+2*3600e3>now);
+const up=E.filter(e=>new Date(e[0]).getTime()+2*3600e3>Date.now());
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const today=nowUY();today.setHours(0,0,0,0);
-document.getElementById('events').innerHTML=up.length?up.map(([iso,ti,who,de,rec])=>{
+$('#events').innerHTML=up.length?up.map(([iso,ti,who,de,rec])=>{
  const dt=new Date(new Date(iso).toLocaleString('en-US',{timeZone:TZ})),dd=new Date(dt);dd.setHours(0,0,0,0);
  const diff=Math.round((dd-today)/864e5),rel=diff===0?'Hoy':diff===1?'Mañana':'';
  return `<article class="ev"><div class="day"><b>${dt.getDate()}</b><span>${MES[dt.getMonth()]} · ${DN[dt.getDay()].toLowerCase()}</span></div><div><div class="meta">${rel?`<span class="soon">${rel}</span>`:''}<span>${f(dt.getHours(),dt.getMinutes())} h · recepción ${rec}</span></div><h3>${esc(ti)}</h3><div class="who">${esc(who)}</div><p>${esc(de)}</p><div class="meta"><span>Con reserva: <a href="tel:+59897693780">097 693 780</a></span></div></div></article>`}).join('')
  :`<article class="ev"><div class="day"><b>—</b></div><div><h3>La próxima agenda, muy pronto</h3><p>Las nuevas presentaciones se anuncian en el Instagram de Adagio.</p><a class="btn ghost" href="https://www.instagram.com/adagio_libreriacafe/">Ver Instagram</a></div></article>`;
 
-// movimientos
-const mv=document.getElementById('movs'),txt=mv.querySelectorAll('.mv'),fig=mv.querySelectorAll('.mimg figure'),head=document.getElementById('head');
-let cur=0;
-const onScroll=()=>{const r=mv.getBoundingClientRect(),span=r.height-innerHeight,p=Math.min(1,Math.max(0,-r.top/span));
- head.style.left=(p*100)+'%';const i=Math.min(2,Math.floor(p*3));
- if(i!==cur){cur=i;txt.forEach((t,k)=>t.classList.toggle('on',k===i));fig.forEach((g,k)=>g.classList.toggle('on',k<=i))}};
-addEventListener('scroll',onScroll,{passive:true});onScroll();
+// cita: palabras que se encienden
+const q=$('#quote');q.innerHTML=q.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+const qw=$$('#quote .w');
 
 // librería
-const shelf=document.getElementById('shelf'),step=()=>shelf.firstElementChild.getBoundingClientRect().width+16;
-document.getElementById('prev').onclick=()=>shelf.scrollBy({left:-step(),behavior:'smooth'});
-document.getElementById('next').onclick=()=>shelf.scrollBy({left:step(),behavior:'smooth'});
-shelf.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();shelf.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();shelf.scrollBy({left:-step(),behavior:'smooth'})}});
+const shelf=$('#shelf'),step=()=>shelf.firstElementChild.getBoundingClientRect().width+16,prog=$('#prog');
+const go=dir=>shelf.scrollBy({left:dir*step(),behavior:'smooth'});
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+shelf.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+const sp=()=>{const m=shelf.scrollWidth-shelf.clientWidth,w=shelf.clientWidth/shelf.scrollWidth;prog.style.width=(w*100)+'%';prog.style.left=(m?shelf.scrollLeft/m*(1-w)*100:0)+'%'};
+shelf.addEventListener('scroll',sp,{passive:true});addEventListener('resize',sp);sp();
 
-// aparición
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// apariciones
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);const p=e.target.querySelector?.('.pn');if(p)play(p)}}),{threshold:.15});
+$$('.rv,.ri').forEach(el=>io.observe(el));
+const qo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){play($('#quotePiano'));qo.disconnect()}}),{threshold:.5});qo.observe($('#quotePiano'));
+
+// bucle de scroll: nav, movimientos, parallax, cita
+const nav=$('#nav'),mv=$('#movs'),txt=$$('.mv'),figs=$$('.mimg figure'),fill=$('#fill'),lbls=$$('.pbar .lbl'),big=$('#big'),par=$$('[data-speed]');
+const ROM=['I','II','III'];let cur=0,sm=0,lastY=scrollY,ticking=false;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const frame=()=>{
+ const y=scrollY;
+ nav.classList.toggle('solid',y>20);
+ if(!document.body.classList.contains('menu-open'))nav.classList.toggle('hide',y>lastY&&y>400);
+ lastY=y;
+ const r=mv.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));
+ sm+=(p-sm)*(reduce?1:.14);
+ fill.style.clipPath=`inset(0 ${100-sm*100}% 0 0)`;
+ const i=Math.min(2,Math.floor(sm*3+.0001));
+ if(i!==cur){txt.forEach((t,k)=>{t.classList.toggle('out',k<i);t.classList.toggle('on',k===i)});lbls.forEach((l,k)=>l.classList.toggle('on',k===i));big.textContent=ROM[i];cur=i}
+ figs.forEach((g,k)=>{const s=k===0?1:clamp((sm-(k/3-.07))/.14);g.style.clipPath=`inset(0 0 0 ${(1-s)*100}%)`;g.firstElementChild.style.transform=`scale(${1.18-.18*s}) translateX(${(1-s)*-8}%)`});
+ big.style.transform=`translateY(-50%) translateX(${-sm*12}vw)`;
+ if(!reduce)par.forEach(el=>{const b=el.getBoundingClientRect(),c=b.top+b.height/2-innerHeight/2;el.style.translate=`0 ${c*+el.dataset.speed}px`});
+ const qb=q.getBoundingClientRect(),qp=clamp((innerHeight*.85-qb.top)/(innerHeight*.6));
+ qw.forEach((w,k)=>w.classList.toggle('lit',k<qp*qw.length+.5));
+ if(Math.abs(p-sm)>.0005)requestAnimationFrame(frame);else ticking=false;
+};
+const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+ticking=true;frame();
 }
 </script>
 </body>
